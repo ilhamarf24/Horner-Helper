@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Horner Helper - Pembagian Polinomial</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background: #f9f9f9;
+      padding: 20px;
+      max-width: 600px;
+      margin: auto;
+    }
+
+    h1 {
+      color: #333;
+    }
+
+    input, button {
+      padding: 10px;
+      font-size: 1em;
+      margin: 5px 0;
+      width: 100%;
+    }
+
+    .result {
+      background: #e0f7fa;
+      padding: 15px;
+      margin-top: 20px;
+      border-radius: 5px;
+    }
+
+    .step {
+      background: #f1f1f1;
+      margin-top: 10px;
+      padding: 10px;
+      border-left: 4px solid #2196f3;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>📘 Horner Helper</h1>
+  <p>Masukkan koefisien polinomial (pisahkan dengan koma):</p>
+  <input type="text" id="coeffs" placeholder="Contoh: 2, -3, 4, -5" />
+
+  <p>Masukkan pembagi dalam bentuk (x - a):</p>
+  <input type="number" id="divisor" placeholder="Contoh: 2" />
+
+  <button onclick="runHorner()">Hitung dengan Skema Horner</button>
+
+  <div class="result" id="output" style="display:none;"></div>
+
+  <script>
+    function runHorner() {
+      const coeffsInput = document.getElementById("coeffs").value;
+      const divisor = parseFloat(document.getElementById("divisor").value);
+      const output = document.getElementById("output");
+
+      if (!coeffsInput || isNaN(divisor)) {
+        alert("Mohon isi semua input dengan benar.");
+        return;
+      }
+
+      const coeffs = coeffsInput.split(",").map(c => parseFloat(c.trim()));
+      const a = divisor;
+      let steps = [];
+      let result = [];
+      let temp = coeffs[0];
+      result.push(temp);
+
+      steps.push(`<div class="step">Langkah 1: Bawa turun koefisien pertama: <strong>${temp}</strong></div>`);
+
+      for (let i = 1; i < coeffs.length; i++) {
+        const mul = temp * a;
+        const add = mul + coeffs[i];
+        steps.push(`<div class="step">Langkah ${i+1}: ${temp} × ${a} = ${mul}, lalu ${mul} + ${coeffs[i]} = <strong>${add}</strong></div>`);
+        temp = add;
+        result.push(temp);
+      }
+
+      let remainder = result.pop();
+      let hasil = result.join(", ");
+
+      output.style.display = "block";
+      output.innerHTML = `
+        <h3>Hasil:</h3>
+        <p>Hasil pembagian: <strong>${hasil}</strong></p>
+        <p>Sisa: <strong>${remainder}</strong></p>
+        <h3>Langkah-langkah:</h3>
+        ${steps.join("")}
+      `;
+    }
+  </script>
+
+</body>
+</html>
